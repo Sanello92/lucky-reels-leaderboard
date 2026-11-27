@@ -7,7 +7,7 @@ import type { Score } from './types';
 const GAME_URL = 'https://sanello92.github.io/lucky-reels/';
 
 export function App() {
-  const { scores, status, slow, reload } = useScores(10);
+  const { scores, status, refreshing, updatedAt, slow, reload } = useScores(10);
   const [lastSavedId, setLastSavedId] = useState<string>();
 
   async function handleSubmitted(score: Score) {
@@ -32,10 +32,15 @@ export function App() {
       <section className="card" aria-labelledby="top-title">
         <div className="card-head">
           <h2 id="top-title">Top 10</h2>
-          <button type="button" className="secondary" onClick={() => void reload()}>
-            Refresh
+          <button type="button" className="secondary" onClick={() => void reload()} disabled={refreshing}>
+            {refreshing ? 'Refreshing…' : 'Refresh'}
           </button>
         </div>
+        {updatedAt && (
+          <p className="muted updated" aria-live="polite">
+            Updated at {updatedAt.toLocaleTimeString('en-GB')}
+          </p>
+        )}
 
         {status === 'loading' && <p className="muted">{slow ? 'Waking up the server (free hosting), up to a minute…' : 'Loading…'}</p>}
         {status === 'error' && (

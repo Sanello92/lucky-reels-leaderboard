@@ -51,6 +51,7 @@ a { color: var(--accent); }
 }
 
 .card-head h2 { margin: 0; }
+.updated { font-size: 13px; margin-top: 6px; }
 
 .score-form {
   display: flex;
